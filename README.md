@@ -37,3 +37,11 @@ Standardwerte:
 5. Safe Z und Schreibhöhe an den Plotter anpassen und eine Testdatei ohne Stift beziehungsweise mit sicherem Not-Aus testen.
 
 Das Skript ist für den Cura-Standard-G-code mit absoluten XYZ-Bewegungen (`G90`) ausgelegt. Vor produktiver Nutzung sollte der Stift angehoben und der erzeugte G-code kontrolliert werden.
+
+## Tests
+
+Die Tests benötigen kein Cura und verwenden einen kleinen Stub für die Cura-Script-Basisklasse:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
