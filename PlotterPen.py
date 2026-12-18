@@ -28,7 +28,7 @@ class PlotterPen(Script):
             "name": "Plotter Pen",
             "key": "PlotterPen",
             "metadata": {},
-            "version": 1,
+            "version": 2,
             "settings": {
                 "safe_z": {
                     "label": "Safe Z (Pen up)",
@@ -41,7 +41,7 @@ class PlotterPen(Script):
                 },
                 "write_below": {
                     "label": "Pen down below Z",
-                    "description": "At or below this Z threshold, XY movement can draw.",
+                    "description": "Below this Z threshold, XY movement can draw.",
                     "type": "float",
                     "default_value": 1.0,
                     "minimum_value": 0.1,
@@ -149,9 +149,12 @@ class PlotterPen(Script):
         return filtered
 
     def _process(self, lines: List[str]) -> List[str]:
-        safe_z = float(self._setting("safe_z", 2.0))
         write_below = float(self._setting("write_below", 1.0))
-        fallback_write_z = float(self._setting("fallback_write_z", 0.2))
+        safe_z = max(float(self._setting("safe_z", 2.0)), write_below)
+        fallback_write_z = max(
+            0.0,
+            min(float(self._setting("fallback_write_z", 0.2)), write_below - 0.001),
+        )
         absolute_xyz = True
         absolute_e = True
         x = 0.0
