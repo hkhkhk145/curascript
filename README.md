@@ -1,6 +1,6 @@
-# Plotter Pen für Cura 5.14
+# Plotter Pen für Cura 5.11 und 5.14
 
-Post-Processing-Skript für Cura 5.14, wenn der Drucker als Plotter mit einem Stift statt eines Extruders verwendet wird.
+Post-Processing-Skript für Cura 5.11 und 5.14, wenn der Drucker als Plotter mit einem Stift statt eines Extruders verwendet wird.
 
 ## Verhalten
 
@@ -23,14 +23,16 @@ Standardwerte:
 - Stift unten unterhalb von: `1 mm`
 - Fallback-Schreib-Z für den ersten Pfad: `0.2 mm`
 
-## Installation in Cura 5.14
+## Installation in Cura 5.11 und 5.14
 
-1. `PlotterPen.py` in den benutzerdefinierten Post-Processing-Skriptordner von Cura 5.14 kopieren.
-2. Unter Linux beispielsweise:
+1. `PlotterPen.py` in den benutzerdefinierten Post-Processing-Skriptordner der verwendeten Cura-Version kopieren.
+2. Unter Linux beispielsweise für Cura 5.11:
 
    ```text
-   ~/.local/share/cura/5.14/plugins/PostProcessingPlugin/scripts/PlotterPen.py
+   ~/.local/share/cura/5.11/plugins/PostProcessingPlugin/scripts/PlotterPen.py
    ```
+
+   Für Cura 5.14 ersetze `5.11` durch `5.14` im Pfad.
 
 3. Cura neu starten.
 4. In Cura unter **Extensions → Post Processing → Modify G-Code** das Skript **Plotter Pen** hinzufügen.

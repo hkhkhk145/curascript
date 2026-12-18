@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import types
 import unittest
@@ -46,6 +47,11 @@ class PlotterPenTest(unittest.TestCase):
         if settings:
             plugin.values.update(settings)
         return plugin.execute([gcode])[0].splitlines()
+
+    def test_settings_use_cura_definition_version(self):
+        plugin = plotter_pen_module.PlotterPen()
+        settings = json.loads(plugin.getSettingDataString())
+        self.assertEqual(settings["version"], 2)
 
     def test_temperature_and_prime_line_are_removed(self):
         lines = self.process(

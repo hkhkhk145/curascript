@@ -28,7 +28,7 @@ class PlotterPen(Script):
             "name": "Plotter Pen",
             "key": "PlotterPen",
             "metadata": {},
-            "version": 1,
+            "version": 2,
             "settings": {
                 "safe_z": {
                     "label": "Safe Z (Pen up)",
